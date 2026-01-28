@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Values-Driven Entrepreneurship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #004e89;
+            --accent: #f7b801;
+            --dark: #1a1a2e;
+            --light: #f5f5f5;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Karla', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: fadeInUp 0.8s ease;
+            animation-fill-mode: both;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        .section:nth-child(5) { animation-delay: 0.4s; }
+
+        h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            font-weight: 700;
+            border-left: 5px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin: 25px 0 15px;
+            font-weight: 600;
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(247, 184, 1, 0.2);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, var(--light) 0%, #e8e8e8 100%);
+            border-radius: 12px;
+            padding: 25px;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-color: var(--primary);
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .value-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .framework-container {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .framework-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: scale(1.05);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 10px rgba(255, 107, 53, 0.4);
+        }
+
+        .interactive-example {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px dashed var(--secondary);
+        }
+
+        .example-button {
+            background: linear-gradient(135deg, var(--primary), #ff8c42);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            margin: 10px 5px;
+        }
+
+        .example-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .example-result {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .example-result.active {
+            display: block;
+        }
+
+        .case-study {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd6e8 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .key-takeaway {
+            background: var(--secondary);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .key-takeaway h3 {
+            color: white;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+
+        li {
+            margin: 10px 0;
+            line-height: 1.7;
+        }
+
+        strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            header {
+                padding: 40px 20px 30px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 25px 20px;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                padding-left: 15px;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+            }
+
+            .intro-text {
+                font-size: 1rem;
+            }
+
+            .highlight-box {
+                padding: 20px;
+                font-size: 0.95rem;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .value-card {
+                padding: 20px;
+            }
+
+            .value-icon {
+                font-size: 2rem;
+            }
+
+            .value-title {
+                font-size: 1.1rem;
+            }
+
+            .framework-container {
+                padding: 20px;
+            }
+            
+            .framework-steps {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .step {
+                min-width: 100%;
+            }
+
+            .interactive-example {
+                padding: 20px 15px;
+            }
+
+            .example-button {
+                width: 100%;
+                margin: 8px 0;
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+
+            .example-result {
+                padding: 15px;
+                font-size: 0.95rem;
+            }
+
+            .case-study {
+                padding: 20px;
+            }
+
+            .case-study h3 {
+                font-size: 1.3rem;
+            }
+
+            .key-takeaway {
+                padding: 25px 20px;
+            }
+
+            .key-takeaway h3 {
+                font-size: 1.4rem;
+            }
+
+            .key-takeaway p {
+                font-size: 1rem !important;
+            }
+
+            ul {
+                padding-left: 20px;
+            }
+
+            li {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .section {
+                padding: 20px 15px;
+            }
+
+            .value-icon {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Tablet optimization */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                padding: 15px;
+            }
+
+            .value-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .framework-steps {
+                flex-wrap: wrap;
+            }
+
+            .step {
+                flex: 1 1 calc(50% - 10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Values-Driven Entrepreneurship</h1>
+            <p class="subtitle">How Personal Values & Social Missions Shape Business Behavior</p>
+        </header>
+
+        <div class="section">
+            <h2>What is Social Entrepreneurship?</h2>
+            <p class="intro-text">
+                Social entrepreneurship combines <strong>business innovation</strong> with <strong>social purpose</strong>. 
+                Unlike traditional businesses focused solely on profit, social entrepreneurs are driven by their core values 
+                and a mission to create positive change in society.
+            </p>
+            <div class="highlight-box">
+                <strong>Key Insight:</strong> Your personal values aren't just nice to have—they're the compass that guides 
+                every business decision, from hiring to product development to choosing investors.
+            </div>
+            <div class="highlight-box" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-left-color: #4caf50; margin-top: 20px;">
+                <strong>🇵🇭 Philippine Context:</strong> The Filipino value of <em>"Bayanihan"</em> (community unity and cooperation) 
+                and <em>"Malasakit"</em> (compassion) are natural foundations for social entrepreneurship. Many successful 
+                Filipino social entrepreneurs leverage these cultural values to address local challenges while creating sustainable businesses.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Core Personal Values That Drive Social Entrepreneurs</h2>
+            <p style="margin-bottom: 20px; font-style: italic; color: #555;">
+                These values resonate strongly with Filipino entrepreneurs who understand the unique challenges 
+                and opportunities in the Philippine context.
+            </p>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">🌍</div>
+                    <div class="value-title">Environmental Stewardship</div>
+                    <p>Commitment to sustainability, climate action, and protecting natural resources. In the Philippines, 
+                    this includes addressing plastic pollution, protecting marine ecosystems, and climate resilience.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⚖️</div>
+                    <div class="value-title">Social Justice</div>
+                    <p>Addressing inequality, promoting diversity, and creating opportunities for marginalized communities—
+                    including urban poor, farmers, fisherfolk, and indigenous peoples.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <div class="value-title">Community Empowerment</div>
+                    <p>Building local capacity through <em>Bayanihan</em> spirit, creating dignified jobs, and strengthening 
+                    community resilience in both urban and rural areas.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <div class="value-title">Innovation for Good</div>
+                    <p>Using technology and creativity to solve pressing problems like disaster resilience, financial 
+                    inclusion, healthcare access in remote areas, and sustainable agriculture.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">📚</div>
+                    <div class="value-title">Education & Access</div>
+                    <p>Making quality education accessible to all Filipinos regardless of location or economic status, 
+                    addressing the education gap between urban and rural communities.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <div class="value-title">Health & Wellbeing</div>
+                    <p>Improving healthcare access in underserved barangays, mental health support, nutrition programs, 
+                    and addressing health inequities across the archipelago.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>How Values Influence Entrepreneurial Behavior</h2>
+            
+            <h3>1. Decision-Making Framework</h3>
+            <p>Values act as a filter for every business decision:</p>
+            <ul>
+                <li><strong>Product Development:</strong> What problems will you solve and how?</li>
+                <li><strong>Partnerships:</strong> Who will you work with and who will you avoid?</li>
+                <li><strong>Funding:</strong> Will you accept money from anyone, or only aligned investors?</li>
+                <li><strong>Scaling:</strong> Will you grow fast at any cost, or maintain mission integrity?</li>
+            </ul>
+
+            <h3>2. Organizational Culture</h3>
+            <p>Your values shape the culture you build:</p>
+            <div class="framework-container">
+                <div class="framework-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Hiring</h4>
+                        <p>Recruit people who share your mission, not just skills</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Compensation</h4>
+                        <p>Fair wages, equity distribution, employee ownership models</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Work Environment</h4>
+                        <p>Ethical practices, work-life balance, inclusive spaces</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>Stakeholder Relations</h4>
+                        <p>Transparency, accountability to community, not just shareholders</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>3. Measuring Success</h3>
+            <p>Social entrepreneurs use a <strong>triple bottom line</strong>:</p>
+            <ul>
+                <li><strong>People:</strong> Social impact and community benefit</li>
+                <li><strong>Planet:</strong> Environmental sustainability</li>
+                <li><strong>Profit:</strong> Financial viability to sustain the mission</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Interactive: Test Your Value Alignment</h2>
+            <div class="interactive-example">
+                <p><strong>Scenario:</strong> You're running a social enterprise that employs women from informal settler 
+                communities to create eco-friendly products. A large corporation offers ₱5 million in funding, but they 
+                want to relocate your operations to a cheaper province and use lower-cost synthetic materials instead of 
+                sustainable ones to increase profits.</p>
+                
+                <button class="example-button" onclick="showResult('accept')">Accept the Money</button>
+                <button class="example-button" onclick="showResult('decline')">Decline & Stay Independent</button>
+                <button class="example-button" onclick="showResult('negotiate')">Negotiate Terms</button>
+
+                <div id="accept" class="example-result">
+                    <h4>⚠️ Values Compromised</h4>
+                    <p><strong>Short-term gain:</strong> Rapid growth, financial security, ability to scale quickly</p>
+                    <p><strong>Long-term risk:</strong> Your community workers lose their jobs, environmental mission is abandoned, 
+                    you lose credibility with customers who supported your values, internal team conflict, and you become just 
+                    another profit-driven company.</p>
+                    <p><strong>Lesson:</strong> <em>"Hindi lahat ng pera ay maganda para sa negosyo."</em> Money is important, 
+                    but values-aligned funding preserves your authentic mission, community relationships, and brand integrity 
+                    that made you successful in the first place.</p>
+                </div>
+
+                <div id="decline" class="example-result">
+                    <h4>✅ Mission Integrity Maintained</h4>
+                    <p><strong>Short-term challenge:</strong> Slower growth, need to find alternative funding (maybe from 
+                    impact investors, crowdfunding, or government grants like DTI's Shared Service Facilities Program)</p>
+                    <p><strong>Long-term benefit:</strong> Brand authenticity, loyal customer base who trust your <em>malasakit</em>, 
+                    empowered team, strong community ties, and sustainable trajectory that aligns with your <em>bayanihan</em> values.</p>
+                    <p><strong>Lesson:</strong> Saying "no" to wrong-fit opportunities strengthens your position with right-fit 
+                    partners who share your vision. Your community and customers will respect and support your integrity.</p>
+                </div>
+
+                <div id="negotiate" class="example-result">
+                    <h4>🤔 Strategic Compromise</h4>
+                    <p><strong>Approach:</strong> Request conditions—they keep operations in your current community, maintain 
+                    sustainable materials, limited influence on core operations, allow worker participation in decisions, 
+                    and commit to impact metrics beyond profit.</p>
+                    <p><strong>Outcome:</strong> Potential win-win where you get funding while protecting your workers and mission 
+                    OR the deal falls through because they're not serious about social impact (which reveals their true intentions).</p>
+                    <p><strong>Lesson:</strong> Use your leverage to create change and set boundaries. A good partner will respect 
+                    your non-negotiables. Be willing to walk away if your community and values can't be protected—there are other 
+                    funding sources like USAID, PDAF, or social impact funds.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Real-World Examples</h2>
+            
+            <div class="case-study">
+                <h3>🌾 Gawad Kalinga (GK)</h3>
+                <p><strong>Value:</strong> Ending poverty through community empowerment</p>
+                <p><strong>Behavior:</strong> Builds homes and communities for the poor, creates social enterprises 
+                (GK Enchanted Farm) that provide livelihood to farmers and marginalized communities. Focuses on transforming 
+                slums into thriving villages with dignity and hope.</p>
+                <p><strong>Impact:</strong> Built 3,000+ communities, helped 2 million Filipinos, and created a network 
+                of social enterprises that generate sustainable income while maintaining mission integrity.</p>
+            </div>
+
+            <div class="case-study">
+                <h3>🏫 Human Nature</h3>
+                <p><strong>Value:</strong> Environmental sustainability and Filipino empowerment</p>
+                <p><strong>Behavior:</strong> Creates 100% natural, cruelty-free products. Implements fair trade practices, 
+                supports local farmers, and donates a portion of profits to Gawad Kalinga. Uses eco-friendly packaging and 
+                advocates for Filipino-made excellence.</p>
+                <p><strong>Impact:</strong> Over 30,000 partner communities benefited, proving Filipino brands can compete 
+                globally while staying true to social and environmental values.</p>
+            </div>
+
+            <div class="case-study">
+                <h3>♻️ Plastic Flamingo (now Plaf)</h3>
+                <p><strong>Value:</strong> Environmental conservation and circular economy</p>
+                <p><strong>Behavior:</strong> Upcycles plastic waste into fashionable bags and accessories. Partners with 
+                waste collectors, providing them with stable income while reducing plastic pollution in Philippine waters 
+                and landfills.</p>
+                <p><strong>Impact:</strong> Collected millions of plastic sachets, created jobs for informal waste workers, 
+                and raised awareness about the Philippines' plastic crisis through beautiful, functional products.</p>
+            </div>
+
+            <div class="case-study">
+                <h3>🌱 HOPE (Homeless People's Federation Philippines)</h3>
+                <p><strong>Value:</strong> Housing rights and urban poor empowerment</p>
+                <p><strong>Behavior:</strong> Organizes informal settler communities, helps them secure land tenure, 
+                access housing finance, and develop sustainable livelihood programs. Operates on community-led development principles.</p>
+                <p><strong>Impact:</strong> Secured land and housing for thousands of urban poor families across Metro Manila 
+                and other cities, proving that inclusive development is possible when communities lead the process.</p>
+            </div>
+
+            <div class="case-study">
+                <h3>☕ Kalsangi Coffee</h3>
+                <p><strong>Value:</strong> Indigenous peoples' rights and sustainable agriculture</p>
+                <p><strong>Behavior:</strong> Works directly with indigenous coffee farmers in the Cordilleras, ensuring 
+                fair prices, preserving traditional farming methods, and promoting cultural heritage through specialty coffee.</p>
+                <p><strong>Impact:</strong> Improved livelihoods of Kalinga farmers, preserved ancestral farming practices, 
+                and put Philippine specialty coffee on the international map while respecting indigenous communities.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Building Your Values-Driven Business</h2>
+            
+            <h3>Step 1: Identify Your Core Values</h3>
+            <ul>
+                <li>What issues in your community make you passionate or concerned?</li>
+                <li>What change do you want to see in the Philippines?</li>
+                <li>What Filipino values (<em>bayanihan, malasakit, pakikipagkapwa</em>) guide your decisions?</li>
+                <li>What won't you compromise on, even for profit?</li>
+            </ul>
+
+            <h3>Step 2: Define Your Social Mission</h3>
+            <ul>
+                <li>Who are you serving? (specific community, sector, or demographic)</li>
+                <li>What problem are you solving? (poverty, environmental issues, access gaps)</li>
+                <li>How will you measure impact? (lives improved, communities helped, environmental metrics)</li>
+            </ul>
+
+            <h3>Step 3: Align Business Model with Values</h3>
+            <ul>
+                <li>Revenue model supports (not contradicts) your mission</li>
+                <li>Supply chain reflects your values (local sourcing, fair trade, eco-friendly)</li>
+                <li>Customer experience embodies your purpose</li>
+                <li>Consider cooperative or inclusive business models popular in PH social enterprises</li>
+            </ul>
+
+            <h3>Step 4: Build Accountability Systems</h3>
+            <ul>
+                <li>Philippine Social Enterprise certification or ISEA (Institute for Social Entrepreneurship in Asia) standards</li>
+                <li>Regular impact reporting to stakeholders</li>
+                <li>Community feedback mechanisms (<em>konsultasyon sa komunidad</em>)</li>
+                <li>Values-based metrics alongside financial KPIs</li>
+            </ul>
+
+            <h3>🇵🇭 Philippine Resources & Support</h3>
+            <div class="framework-container">
+                <div class="framework-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>DTI Programs</h4>
+                        <p>Shared Service Facilities, Negosyo Centers, MSME Development Programs</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>DOST Support</h4>
+                        <p>Technology grants, innovation programs, R&D assistance for social tech</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Impact Investors</p>
+                        <p>Unitus Seed Fund, Investree, Kiva, social impact funds focusing on PH</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>Networks</h4>
+                        <p>ISEA, Philippine Social Enterprise Network, Impact Hub Manila</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="key-takeaway">
+            <h3>🎯 Key Takeaway</h3>
+            <p style="font-size: 1.2rem; line-height: 1.8;">
+                Your personal values and social mission aren't separate from your business—they ARE your business strategy. 
+                They guide decisions, attract aligned talent and customers, and create competitive advantages that pure profit-seekers can't replicate.
+            </p>
+            <p style="font-size: 1.1rem; margin-top: 20px; opacity: 0.9;">
+                The most successful social entrepreneurs don't choose between impact and profit—they design businesses where one fuels the other.
+            </p>
+            <p style="font-size: 1.1rem; margin-top: 20px; opacity: 0.9; font-style: italic;">
+                <strong>Para sa mga Pilipinong entrepreneurs:</strong> Our values of <em>bayanihan</em>, <em>malasakit</em>, 
+                and <em>pakikipagkapwa-tao</em> are not weaknesses in business—they are our competitive advantage. Use them 
+                to build enterprises that serve both profit and purpose, creating lasting change in our communities while 
+                building sustainable businesses.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showResult(choice) {
+            // Hide all results
+            document.querySelectorAll('.example-result').forEach(result => {
+                result.classList.remove('active');
+            });
+            
+            // Show selected result
+            document.getElementById(choice).classList.add('active');
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add intersection observer for animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
